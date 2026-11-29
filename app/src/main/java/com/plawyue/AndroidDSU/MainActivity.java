@@ -60,6 +60,7 @@ import android.widget.EditText;
 
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.PopupMenu;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -393,18 +394,12 @@ public class MainActivity extends AppCompatActivity implements View.OnTouchListe
         int ipAddress = wifiInfo.getIpAddress();
         String ip = (ipAddress & 0xff) + "." + (ipAddress>>8 & 0xff) + "." + (ipAddress>>16 & 0xff) + "." + (ipAddress >> 24 & 0xff);
         Toolbar mtoorbar=findViewById(R.id.toolbar);
-        mtoorbar.setOnMenuItemClickListener(onMenuItemClick);
-        mtoorbar.inflateMenu(R.menu.menu);
-        mtoorbar.setFitsSystemWindows(true);
         mtoorbar.setTitle(ip);
         mtoorbar.setTitleTextColor(getResources().getColor(R.color.spical));
         TextView mtext = findViewById(R.id.Serveripaddress);
         mtext.setText(ip);
-        Drawable drawable = mtoorbar.getOverflowIcon();
-        if (drawable != null) {
-            DrawableCompat.setTint(drawable, getResources().getColor(R.color.spical));
-            mtoorbar.setOverflowIcon(drawable);
-        }
+        //选项菜单改为界面上的固定按钮, 不再依赖Toolbar溢出图标(横屏时会被系统栏裁切)
+        ToolbarButtonsInit();
 
 
     }
@@ -415,6 +410,44 @@ public class MainActivity extends AppCompatActivity implements View.OnTouchListe
 
 
 
+
+    /******************************** PART 0.4  工具栏按钮(选项/设置) ************************************/
+    public void ToolbarButtonsInit()
+    {
+        View options = findViewById(R.id.button_options);
+        if (options != null) {
+            options.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    ShowOptionsMenu(view);
+                }
+            });
+        }
+        View settings = findViewById(R.id.button_settings);
+        if (settings != null) {
+            settings.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    getWindow().getDecorView().performHapticFeedback(HapticFeedbackConstants.CONFIRM);
+                    startActivity(new Intent(MainActivity.this, SettingsActivity.class));
+                }
+            });
+        }
+    }
+
+    /** 弹出与原来溢出菜单完全相同的选项列表 */
+    public void ShowOptionsMenu(View anchor)
+    {
+        PopupMenu popup = new PopupMenu(this, anchor);
+        popup.getMenuInflater().inflate(R.menu.menu, popup.getMenu());
+        popup.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
+            @Override
+            public boolean onMenuItemClick(MenuItem item) {
+                return MainActivity.this.onMenuItemClick.onMenuItemClick(item);
+            }
+        });
+        popup.show();
+    }
 
     public void SensorInit()
     {

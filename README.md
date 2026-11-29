@@ -25,7 +25,8 @@ No root, no special Bluetooth permission, no vendor SDK.
 
 | Feature | Status |
 | --- | --- |
-| **Settings screen** (gear icon in the toolbar): orientation, controller, motion gains, on-screen controls | ✅ |
+| **Settings screen** (gear button in the toolbar): orientation, controller, motion gains, on-screen controls | ✅ |
+| **On-screen Options (⋮) button** — same menu as the old toolbar overflow, always visible and tappable | ✅ |
 | **Orientation switch at runtime**: landscape (default) / portrait / automatic | ✅ |
 | Arabic UI (`values-ar`) in addition to English and Chinese | ✅ |
 | Landscape layout (shoulders top, d-pad bottom-left, A/B/X/Y bottom-right, system row on top) | ✅ |
@@ -140,7 +141,10 @@ Only one DSU client at a time is tracked (upstream behaviour), and slot 0 is the
 
 ## Settings screen
 
-Tap the **gear icon** in the toolbar (or overflow → *Settings*). Everything is saved instantly:
+Tap the **gear button** in the top-right corner of the toolbar (or Options → *Settings*).
+Next to it, the **⋮ (Options) button** opens the same list that used to live in the toolbar
+overflow menu — the toolbar icons were being clipped by the system bars in landscape, so both
+actions are now real, full-size buttons in the layout. Everything is saved instantly:
 
 | Setting | Effect |
 | --- | --- |

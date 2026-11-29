@@ -24,5 +24,9 @@
         <!-- 动画持续时间（毫秒） -->
         <item name="android:windowSplashScreenAnimationDuration">50</item>
         <item name="actionOverflowMenuStyle">@style/OverflowMenu</item>
+        <!-- popup menu used by the on-screen Options button -->
+        <item name="popupMenuStyle">@style/AppPopupMenu</item>
+        <item name="android:textAppearanceLargePopupMenu">@style/PopupMenuText</item>
+        <item name="android:textAppearanceSmallPopupMenu">@style/PopupMenuText</item>
     </style>
 </resources>

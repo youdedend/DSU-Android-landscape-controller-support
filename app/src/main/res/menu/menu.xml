@@ -6,8 +6,7 @@
         android:id="@+id/settings_menu"
         android:icon="@drawable/ic_settings"
         android:orderInCategory="10"
-        android:title="@string/Menu_Settings"
-        app:showAsAction="always" />
+        android:title="@string/Menu_Settings" />
 
     <item
         android:id="@+id/touchpad_sw"

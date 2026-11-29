@@ -3,8 +3,13 @@ name: Android CI
 on:
   push:
     branches: [ "**" ]
+    tags: [ "v*" ]
   pull_request:
   workflow_dispatch:
+
+# needed by the release step when a v* tag is pushed
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -26,8 +31,25 @@ jobs:
       - name: Build debug APK
         run: ./gradlew assembleDebug
 
+      - name: Collect APK
+        run: |
+          mkdir -p dist
+          SAFE_NAME="$(echo "${GITHUB_REF_NAME}" | tr '/' '-')"
+          cp app/build/outputs/apk/debug/app-debug.apk "dist/DSU-Landscape-${SAFE_NAME}.apk"
+          ls -l dist
+
       - name: Upload APK as artifact
         uses: actions/upload-artifact@v4
         with:
           name: dsu-landscape-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: dist/*.apk
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/*.apk \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "DSU Landscape ${GITHUB_REF_NAME}" \
+            --notes-file docs/release-notes.md

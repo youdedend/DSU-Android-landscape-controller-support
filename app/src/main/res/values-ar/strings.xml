@@ -47,4 +47,5 @@
     <string name="Settings_ShowJoystick">إظهار العصا الافتراضية</string>
     <string name="Settings_ShowTouchpad">إظهار لوحة اللمس</string>
     <string name="Settings_ServerInfo">منفذ خادم DSU: 26760</string>
+    <string name="Menu_Options">خيارات</string>
 </resources>

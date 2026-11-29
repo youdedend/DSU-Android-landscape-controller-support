@@ -108,6 +108,8 @@ public class MainActivity extends AppCompatActivity implements View.OnTouchListe
     protected void onCreate(Bundle savedInstanceState) {
 
         super.onCreate(savedInstanceState);
+        //应用保存的屏幕方向(默认横屏, 可在设置中改为竖屏/自动)
+        AppPrefs.applyStoredOrientation(this);
         setContentView(R.layout.activity_main);
 
         //初始化相关
@@ -159,6 +161,47 @@ public class MainActivity extends AppCompatActivity implements View.OnTouchListe
             }
         }
     }
+    /******************************** PART 0.3  设置同步  ************************************/
+    @Override
+    protected void onResume() {
+        super.onResume();
+        ApplyPreferences();
+    }
+
+    /** 把设置界面里保存的选项应用到当前界面(方向/手柄/摇杆/触摸板/灵敏度) */
+    public void ApplyPreferences()
+    {
+        SharedPreferences userInfo = getSharedPreferences(AppPrefs.PREFS_NAME, MODE_PRIVATE);
+
+        //1.屏幕方向(在设置里修改后返回时生效)
+        AppPrefs.applyStoredOrientation(this);
+
+        //2.体感灵敏度
+        Gyrosensitvity = userInfo.getFloat(AppPrefs.KEY_GYRO_GAIN, AppPrefs.DEFAULT_GYRO_GAIN);
+        Accsensitvity = userInfo.getFloat(AppPrefs.KEY_ACC_GAIN, AppPrefs.DEFAULT_ACC_GAIN);
+        if (yourDialogSeekBar != null) {
+            yourDialogSeekBar.setProgress(Math.round(Gyrosensitvity * 10f));
+        }
+        if (accseekbar != null) {
+            accseekbar.setProgress(Math.round(Accsensitvity * 10f));
+        }
+
+        //3.外接手柄 A/B 与 X/Y 交换
+        if (mGamepadManager != null) {
+            mGamepadManager.setSwapAB(userInfo.getBoolean(AppPrefs.KEY_SWAP_AB, false));
+        }
+
+        //4.虚拟摇杆与触摸板
+        View joystick = findViewById(R.id.joystick_layout);
+        if (joystick != null) {
+            joystick.setVisibility(userInfo.getBoolean(AppPrefs.KEY_SHOW_JOYSTICK, false) ? View.VISIBLE : View.GONE);
+        }
+        View pad = findViewById(R.id.touchpad);
+        if (pad != null) {
+            pad.setVisibility(userInfo.getBoolean(AppPrefs.KEY_SHOW_TOUCHPAD, false) ? View.VISIBLE : View.GONE);
+        }
+    }
+
     /******************************** PART 0  初始化  ************************************/
     public void UIInit()
     {
@@ -877,6 +920,8 @@ public class MainActivity extends AppCompatActivity implements View.OnTouchListe
                         Joysticklayout.startAnimation(mShowAction);
                         Joysticklayout.setVisibility(View.VISIBLE);
                     }
+                    SharedPreferences joyPrefs = getSharedPreferences(AppPrefs.PREFS_NAME, MODE_PRIVATE);
+                    joyPrefs.edit().putBoolean(AppPrefs.KEY_SHOW_JOYSTICK, Joysticklayout.getVisibility() == View.VISIBLE).apply();
                     break;
                 case R.id.touchpad_sw:
                     VirtualTouchpadView touchpad = findViewById(R.id.touchpad);
@@ -898,6 +943,12 @@ public class MainActivity extends AppCompatActivity implements View.OnTouchListe
                         touchpad.startAnimation(mShowAction);
                         touchpad.setVisibility(View.VISIBLE);
                     }
+                    SharedPreferences padPrefs = getSharedPreferences(AppPrefs.PREFS_NAME, MODE_PRIVATE);
+                    padPrefs.edit().putBoolean(AppPrefs.KEY_SHOW_TOUCHPAD, touchpad.getVisibility() == View.VISIBLE).apply();
+                    break;
+                case R.id.settings_menu:
+                    getWindow().getDecorView().performHapticFeedback(HapticFeedbackConstants.CONFIRM);
+                    startActivity(new Intent(MainActivity.this, SettingsActivity.class));
                     break;
                 case R.id.gamepad_swap:
                     if (mGamepadManager != null) {

@@ -468,6 +468,29 @@ public class GamepadManager implements InputManager.InputDeviceListener {
     /* Device discovery                                                    */
     /* ------------------------------------------------------------------ */
 
+    /** Name of the first connected gamepad, or null when none is attached (used by Settings). */
+    public static String findConnectedGamepadName(Context context) {
+        try {
+            InputManager manager = (InputManager) context.getSystemService(Context.INPUT_SERVICE);
+            if (manager == null) {
+                return null;
+            }
+            int[] ids = manager.getInputDeviceIds();
+            for (int i = 0; i < ids.length; i++) {
+                InputDevice device = manager.getInputDevice(ids[i]);
+                if (device != null && isGamepad(device)) {
+                    String name = device.getName();
+                    if (name == null || name.length() == 0) {
+                        return "gamepad";
+                    }
+                    return name;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
     private void refreshActiveDevice() {
         InputDevice device = findGamepad();
         activeDevice = device;

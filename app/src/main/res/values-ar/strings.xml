@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DSU Landscape</string>
+    <string name="Menu_JoyStick">عصا افتراضية</string>
+    <string name="Menu_Edit">تعديل نص الأزرار</string>
+    <string name="Menu_Sense">ضبط الحساسية</string>
+    <string name="Menu_About">حول</string>
+    <string name="Content_about">شكرًا لاستخدامك التطبيق. أبلغ عن الأخطاء على GitHub: PlayXboxtion963</string>
+    <string name="gyrotips">حساسية الجيروسكوب:</string>
+    <string name="Acctips">حساسية مقياس التسارع:</string>
+    <string name="gainsaved">تم حفظ الحساسية</string>
+    <string name="btnSaved">تم حفظ نص الأزرار</string>
+    <string name="editmodeent">وضع تعديل النصوص: اضغط أي زر لتغيير نصه</string>
+    <string name="oktips">موافق</string>
+    <string name="Notips">إلغاء</string>
+    <string name="Menu_Editsave">حفظ نص الأزرار</string>
+    <string name="UnLockTips">اضغط مطولًا لفتح القفل</string>
+    <string name="lockbutton">قفل</string>
+    <string name="TouchPad">لوحة اللمس</string>
+
+    <string name="controller_none">لا توجد يد تحكم (لمس + جيروسكوب فقط)</string>
+    <string name="controller_unknown">يد تحكم غير معروفة</string>
+    <string name="controller_usb">USB/OTG: %1$s</string>
+    <string name="controller_bt">بلوتوث: %1$s</string>
+    <string name="Menu_ControllerSwap">تبديل A/B و X/Y (تخطيط نينتندو)</string>
+    <string name="Menu_ControllerSwap_on">A/B و X/Y مبدّلة (تخطيط نينتندو)</string>
+    <string name="gamepad_swap_on">تم تبديل A/B و X/Y</string>
+    <string name="gamepad_swap_off">تمت استعادة تخطيط Xbox</string>
+    <string name="Menu_LandscapeHint">يد التحكم: البلوتوث و USB/OTG يعملان</string>
+
+    <!-- settings screen -->
+    <string name="Menu_Settings">الإعدادات</string>
+    <string name="Settings_Title">الإعدادات</string>
+    <string name="Settings_Orientation">اتجاه الشاشة</string>
+    <string name="Settings_Orientation_Landscape">أفقي (موصى به)</string>
+    <string name="Settings_Orientation_Portrait">عمودي</string>
+    <string name="Settings_Orientation_Auto">تلقائي (يتبع دوران الجهاز)</string>
+    <string name="Settings_Orientation_Hint">تغيير الاتجاه يعيد تشغيل خادم DSU، أعد الاتصال من المحاكي إن لزم.</string>
+    <string name="Settings_Controller">يد التحكم</string>
+    <string name="Settings_ControllerFound">متصل:</string>
+    <string name="Settings_ControllerNone">لا توجد يد تحكم متصلة (بلوتوث أو USB/OTG).</string>
+    <string name="Settings_SwapAB">تبديل A/B و X/Y (تخطيط نينتندو)</string>
+    <string name="Settings_Motion">الحركة</string>
+    <string name="Settings_GyroGain">حساسية الجيروسكوب</string>
+    <string name="Settings_AccGain">حساسية مقياس التسارع</string>
+    <string name="Settings_OnScreen">عناصر التحكم على الشاشة</string>
+    <string name="Settings_ShowJoystick">إظهار العصا الافتراضية</string>
+    <string name="Settings_ShowTouchpad">إظهار لوحة اللمس</string>
+    <string name="Settings_ServerInfo">منفذ خادم DSU: 26760</string>
+</resources>

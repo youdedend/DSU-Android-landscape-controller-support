@@ -27,4 +27,24 @@
     <string name="gamepad_swap_on">已交换 A/B 与 X/Y</string>
     <string name="gamepad_swap_off">已恢复 Xbox 布局</string>
     <string name="Menu_LandscapeHint">外接手柄：蓝牙与 USB/OTG 均可使用</string>
+
+    <!-- settings screen -->
+    <string name="Menu_Settings">设置</string>
+    <string name="Settings_Title">设置</string>
+    <string name="Settings_Orientation">屏幕方向</string>
+    <string name="Settings_Orientation_Landscape">横屏（推荐）</string>
+    <string name="Settings_Orientation_Portrait">竖屏</string>
+    <string name="Settings_Orientation_Auto">自动（跟随设备旋转）</string>
+    <string name="Settings_Orientation_Hint">切换方向会重启 DSU 服务，必要时请在模拟器中重新连接。</string>
+    <string name="Settings_Controller">外接手柄</string>
+    <string name="Settings_ControllerFound">已连接：</string>
+    <string name="Settings_ControllerNone">未连接手柄（蓝牙或 USB/OTG）。</string>
+    <string name="Settings_SwapAB">交换 A/B 与 X/Y（任天堂布局）</string>
+    <string name="Settings_Motion">体感</string>
+    <string name="Settings_GyroGain">陀螺仪增益</string>
+    <string name="Settings_AccGain">加速度计增益</string>
+    <string name="Settings_OnScreen">屏幕控件</string>
+    <string name="Settings_ShowJoystick">显示虚拟摇杆</string>
+    <string name="Settings_ShowTouchpad">显示触摸板</string>
+    <string name="Settings_ServerInfo">DSU 服务端口：26760</string>
 </resources>

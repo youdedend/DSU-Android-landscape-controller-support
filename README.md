@@ -25,6 +25,9 @@ No root, no special Bluetooth permission, no vendor SDK.
 
 | Feature | Status |
 | --- | --- |
+| **Settings screen** (gear icon in the toolbar): orientation, controller, motion gains, on-screen controls | ✅ |
+| **Orientation switch at runtime**: landscape (default) / portrait / automatic | ✅ |
+| Arabic UI (`values-ar`) in addition to English and Chinese | ✅ |
 | Landscape layout (shoulders top, d-pad bottom-left, A/B/X/Y bottom-right, system row on top) | ✅ |
 | Physical gamepad over **Bluetooth HID** | ✅ |
 | Physical gamepad over **USB / OTG** | ✅ |
@@ -135,14 +138,28 @@ Only one DSU client at a time is tracked (upstream behaviour), and slot 0 is the
 
 ---
 
-## Swapping orientation
+## Settings screen
 
-`android:screenOrientation="sensorLandscape"` in `app/src/main/AndroidManifest.xml`.
+Tap the **gear icon** in the toolbar (or overflow → *Settings*). Everything is saved instantly:
 
-* **Portrait too:** change it to `fullSensor` and keep both `res/layout/` and `res/layout-land/`.
-  The activity is recreated on rotation, and the UDP server, the gamepad listener and the UI
-  refresh thread are now stopped in `onDestroy`, so the new instance rebinds port 26760 cleanly.
-* **Locked portrait:** `portrait` — the upstream portrait layout is used.
+| Setting | Effect |
+| --- | --- |
+| **Screen orientation** — Landscape / Portrait / Automatic | Applies immediately (`setRequestedOrientation`) and is restored on the next launch. |
+| **Swap A/B and X/Y (Nintendo layout)** | Same option as the overflow menu entry. |
+| **Controller status** | Shows the connected pad name, or that none is attached. |
+| **Gyroscope gain / Accelerometer gain** | 0.0–10.0 sliders, same values as the sensitivity dialog. |
+| **Show virtual joystick / Show touch pad** | Same toggles as the overflow menu, now remembered between launches. |
+
+Orientation notes:
+
+* **Landscape (default)** locks to `sensorLandscape` (both left- and right-handed landscape).
+* **Portrait** uses the untouched upstream portrait layout.
+* **Automatic** follows the device; rotating re-creates the activity, and the UDP server, the
+  gamepad listener and the UI refresh thread are stopped in `onDestroy`, so the new instance
+  rebinds port 26760 cleanly. The emulator may need to reconnect after a rotation.
+
+The manifest still declares `android:screenOrientation="sensorLandscape"` — that is just the
+value used before the stored preference is applied in `onCreate`.
 
 ---
 

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<!--
+  Approximate CSS mock-up of app/src/main/res/layout-land/activity_main.xml.
+  This is NOT a screenshot of the app: it exists so the button arrangement can be reviewed
+  without building the APK. Sizes/positions follow the dp values of that layout.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSU Landscape — layout preview</title>
+<style>
+  :root{
+    --background:#B5CAD7;
+    --buttonx:#E0F3FF;
+    --spical:#003549;
+    --pressed:#003549;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;padding:24px;background:#20262b;color:#dfe8ee;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  h1{font-size:18px;font-weight:600;margin:0 0 4px;}
+  p.hint{font-size:13px;line-height:1.5;color:#9fb0bb;margin:0 0 18px;max-width:900px;}
+  .phone{
+    position:relative;width:min(100%,960px);aspect-ratio:16/7.4;
+    background:var(--background);border-radius:18px;overflow:hidden;
+    box-shadow:0 18px 45px rgba(0,0,0,.45);
+    color:var(--spical);
+  }
+  /* toolbar */
+  .toolbar{height:9%;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:13px;}
+  .ip{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;}
+  .cloud{width:16px;height:16px;border-radius:50%;background:#5f7b8a;position:relative;}
+  .cloud.on{background:#2e9f5b;}
+  .status{font-size:12px;opacity:.85;}
+  /* play area */
+  .area{position:absolute;inset:9% 0 0 0;}
+  .btn{
+    position:absolute;display:flex;align-items:center;justify-content:center;
+    background:var(--buttonx);color:var(--background);border-radius:14px;
+    font-weight:700;font-size:13px;user-select:none;
+  }
+  .btn.pressed{background:var(--pressed);color:var(--buttonx);}
+  .l1{left:1.1%;top:3%;width:8.5%;height:16%;}
+  .l2{left:1.1%;top:21%;width:8.5%;height:16%;}
+  .r1{right:1.1%;top:3%;width:8.5%;height:16%;}
+  .r2{right:1.1%;top:21%;width:8.5%;height:16%;}
+  .sys{position:absolute;left:11%;right:11%;top:3%;height:17%;display:flex;gap:4px;}
+  .sys .btn{position:static;flex:1;height:100%;border-radius:10px;font-size:11px;}
+  /* d-pad */
+  .dpad{position:absolute;left:1.2%;bottom:2.5%;width:21%;aspect-ratio:1;display:grid;
+        grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:0;}
+  .dpad .btn{position:static;margin:2px;border-radius:10px;font-size:16px;}
+  .dpad .up{grid-area:1/2/2/3;} .dpad .left{grid-area:2/1/3/2;}
+  .dpad .right{grid-area:2/3/3/4;} .dpad .down{grid-area:3/2/4/3;}
+  /* face buttons */
+  .face{position:absolute;right:1.2%;bottom:2.5%;width:22%;aspect-ratio:1;display:grid;
+        grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);}
+  .face .btn{position:static;margin:2px;border-radius:50%;font-size:16px;}
+  .face .y{grid-area:1/2/2/3;} .face .x{grid-area:2/1/3/2;}
+  .face .b{grid-area:2/3/3/4;} .face .a{grid-area:3/2/4/3;}
+  .hud{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+       font-size:12px;color:#3b5666;text-align:center;line-height:1.5;opacity:.75;}
+  .caption{font-size:12px;color:#8ea1ad;margin-top:12px;}
+</style>
+</head>
+<body>
+  <h1>DSU Landscape — landscape layout (approximate preview)</h1>
+  <p class="hint">
+    Not a screenshot: a CSS mock-up of <code>res/layout-land/activity_main.xml</code> using the same
+    button ids, ordering and relative positions. Pads light up (as shown on <strong>A</strong>,
+    <strong>L1</strong> and the left-stick direction) both from touch and from a Bluetooth/OTG gamepad.
+  </p>
+
+  <div class="phone">
+    <div class="toolbar">
+      <span class="ip">192.168.1.42</span>
+      <span class="cloud on" title="DSU client connected"></span>
+      <span class="status">USB/OTG: Xbox Wireless Controller</span>
+    </div>
+
+    <div class="area">
+      <div class="btn l1 pressed">L1</div>
+      <div class="btn l2">L2</div>
+      <div class="btn r1">R1</div>
+      <div class="btn r2">R2</div>
+
+      <div class="sys">
+        <div class="btn">PS</div>
+        <div class="btn">L3</div>
+        <div class="btn">R3</div>
+        <div class="btn">Op</div>
+        <div class="btn">Sh</div>
+        <div class="btn">LOCK</div>
+      </div>
+
+      <div class="dpad">
+        <div class="btn up">&#8593;</div>
+        <div class="btn left">&#8592;</div>
+        <div class="btn right">&#8594;</div>
+        <div class="btn down">&#8595;</div>
+      </div>
+
+      <div class="face">
+        <div class="btn y">Y</div>
+        <div class="btn x">X</div>
+        <div class="btn b">B</div>
+        <div class="btn a pressed">A</div>
+      </div>
+
+      <div class="hud">
+        touchpad &amp; virtual sticks are hidden by default<br>
+        (overflow menu → TouchPad / Joystick)
+      </div>
+    </div>
+  </div>
+
+  <div class="caption">
+    Hidden by default: <code>touchpad</code> (300&#215;140dp, centred) and <code>joystick_layout</code>
+    (two 150&#215;200dp virtual sticks, lower centre). LOCK overlay appears centred when the pad is locked.
+  </div>
+</body>
+</html>

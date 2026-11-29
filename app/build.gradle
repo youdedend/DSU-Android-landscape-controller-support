@@ -10,8 +10,8 @@ android {
         applicationId "com.plawyue.wiimotedsu.landscape"
         minSdk 22
         targetSdk 33
-        versionCode 4
-        versionName "3.2-landscape"
+        versionCode 5
+        versionName "3.3-landscape"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }

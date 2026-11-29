@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Portrait controller layout.
+
+    The upstream layout stacked weighted wrap_content rows with a match_parent RelativeLayout
+    inside a wrap_content Toolbar; on many devices that made the toolbar take the whole screen and
+    the buttons collapse. This version uses explicit heights + one weighted middle area, and keeps
+    exactly the same view ids so MainActivity / GamepadManager / the button-text editor still work.
+
+    Shoulders on top, d-pad bottom-left, A/B/X/Y bottom-right, system row at the bottom.
+-->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -8,20 +18,19 @@
     android:background="@color/background"
     tools:context=".MainActivity">
 
-
     <LinearLayout
         android:id="@+id/linearLayout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:gravity="center"
-        android:orientation="vertical"
-        >
+        android:orientation="vertical">
 
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
-
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="?attr/actionBarSize"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp">
+
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
@@ -30,35 +39,35 @@
                     android:id="@+id/Serveripaddress"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/spical"
-                    android:textSize="20sp"
+                    android:layout_alignParentStart="true"
                     android:layout_centerVertical="true"
-                    android:layout_alignParentStart="true"/>
+                    android:fontFamily="monospace"
+                    android:textColor="@color/spical"
+                    android:textSize="14sp" />
 
                 <ImageView
                     android:id="@+id/ConnectState_image"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/baseline_cloud_off_24"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="6dp"
                     android:layout_toEndOf="@id/Serveripaddress"
-                    android:layout_marginStart="10dp"
-                    android:layout_centerVertical="true"/>
+                    android:background="@drawable/baseline_cloud_off_24" />
 
                 <TextView
                     android:id="@+id/controller_status"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
-                    android:layout_marginStart="10dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginEnd="6dp"
                     android:layout_toEndOf="@id/ConnectState_image"
                     android:layout_toStartOf="@id/toolbar_actions"
-                    android:layout_marginEnd="6dp"
                     android:ellipsize="end"
                     android:maxLines="1"
                     android:text="@string/controller_none"
                     android:textColor="@color/spical"
-                    android:textSize="12sp" />
-
+                    android:textSize="11sp" />
 
                 <LinearLayout
                     android:id="@+id/toolbar_actions"
@@ -71,8 +80,8 @@
 
                     <ImageView
                         android:id="@+id/button_options"
-                        android:layout_width="42dp"
-                        android:layout_height="36dp"
+                        android:layout_width="40dp"
+                        android:layout_height="34dp"
                         android:layout_marginEnd="6dp"
                         android:background="@drawable/unpress"
                         android:clickable="true"
@@ -85,8 +94,8 @@
 
                     <ImageView
                         android:id="@+id/button_settings"
-                        android:layout_width="42dp"
-                        android:layout_height="36dp"
+                        android:layout_width="40dp"
+                        android:layout_height="34dp"
                         android:background="@drawable/unpress"
                         android:clickable="true"
                         android:contentDescription="@string/Menu_Settings"
@@ -100,373 +109,357 @@
             </RelativeLayout>
 
         </androidx.appcompat.widget.Toolbar>
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
-        android:layout_weight="3"
-        android:divider="@drawable/line"
-        android:orientation="horizontal"
-        android:padding="5dp"
-        android:showDividers="middle"
-        android:id="@+id/joystick_layout"
-        android:visibility="gone"
-        tools:visibility="visible"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
-        <com.shy.rockerview.MyRockerView
-            android:id="@+id/rocker_view"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:rotation="-90.0"
-            android:layout_weight="1"
-            app:areaBackground="@color/spical"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:rockerBackground="@color/buttonx"
-            app:rockerCallBackMode="CALL_BACK_MODE_STATE_CHANGE"
-            app:rockerScale="0.4"
-            app:rockerSpeedLevel="128" />
-        <com.shy.rockerview.MyRockerView
-            android:id="@+id/rocker_view_2"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:rotation="-90.0"
-            android:layout_weight="1"
-            app:areaBackground="@color/buttonx"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:rockerBackground="@color/spical"
-            app:rockerCallBackMode="CALL_BACK_MODE_STATE_CHANGE"
-            app:rockerScale="0.4"
-            app:rockerSpeedLevel="128" />
-    </LinearLayout>
 
-        <com.plawyue.AndroidDSU.VirtualTouchpadView
-            android:id="@+id/touchpad"
-            android:layout_width="300dp"
-            android:layout_height="200dp"
-            android:layout_centerInParent="true"
-            android:layout_marginStart="5dp"
-            android:layout_marginEnd="5dp"
-            android:layout_marginBottom="10dp"
-            android:padding="10dp"
-            android:visibility="gone"
-            tools:visibility="visible"/>
+        <!-- ======================= L1 / L2 / R1 / R2 ======================= -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp"
-            android:layout_weight="1"
-            android:divider="@drawable/line"
+            android:layout_height="42dp"
             android:orientation="horizontal"
-            android:padding="5dp"
-            android:showDividers="middle"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            tools:layout_editor_absoluteX="165dp"
-            tools:layout_editor_absoluteY="93dp">
-
-
-                <Button
-                    android:id="@+id/button_home"
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-
-                    android:layout_weight="1"
-                    android:background="@drawable/unpress"
-                    android:text="PS"
-                    android:textColor="@color/background"
-                    android:textStyle="bold" />
-            <Button
-                android:id="@+id/button_dUp"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:background="@drawable/unpress"
-                android:text="↑"
-                android:textColor="@color/background"
-                android:textSize="30dp"
-                android:textStyle="bold" />
-
-                <Button
-                    android:id="@+id/Button_touchlock"
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:background="@drawable/pressed"
-                    android:text="@string/lockbutton"
-                    android:textColor="@color/background"
-                    android:textStyle="bold" />
-
-
-
-        </LinearLayout>
-
-
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp"
-            android:layout_weight="1"
-            android:divider="@drawable/line"
-            android:orientation="horizontal"
-            android:padding="5dp"
-            android:showDividers="middle"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            tools:layout_editor_absoluteX="165dp"
-            tools:layout_editor_absoluteY="93dp">
-
-            <Button
-                android:id="@+id/button_Dleft"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:layout_marginTop="0dp"
-                android:layout_weight="1"
-                android:background="@drawable/unpress"
-                android:text="←"
-                android:textColor="@color/background"
-                android:textSize="30dp"
-                android:textStyle="bold" />
-            <Button
-                android:id="@+id/button_Ddown"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:layout_marginTop="0dp"
-                android:layout_weight="1"
-                android:background="@drawable/unpress"
-                android:text="↓"
-                android:textColor="@color/background"
-                android:textSize="30dp"
-                android:textStyle="bold" />
-            <Button
-                android:id="@+id/button_Dright"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:layout_marginTop="0dp"
-                android:layout_weight="1"
-                android:background="@drawable/unpress"
-                android:text="→"
-                android:textColor="@color/background"
-                android:textSize="30dp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp"
-            android:layout_weight="0.7"
-            android:divider="@drawable/line"
-            android:orientation="horizontal"
-            android:padding="5dp"
-            android:showDividers="middle"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            tools:layout_editor_absoluteX="165dp"
-            tools:layout_editor_absoluteY="93dp">
-
-            <Button
-                android:id="@+id/button_PLUS"
-                android:layout_width="80dp"
-                android:layout_height="match_parent"
-                android:layout_marginTop="1dp"
-                android:layout_weight="1"
-                android:layout_margin="5dp"
-                android:background="@drawable/unpress"
-                android:text="-"
-                android:textColor="@color/background"
-                android:textSize="30dp"
-                android:textStyle="bold" />
+            android:paddingStart="6dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="6dp">
 
             <Button
                 android:id="@+id/button_DEDUCE"
-                android:layout_width="80dp"
+                android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_marginTop="1dp"
+                android:layout_marginEnd="3dp"
                 android:layout_weight="1"
-                android:layout_margin="5dp"
                 android:background="@drawable/unpress"
-                android:text="+"
+                android:padding="0dp"
+                android:text="L1"
                 android:textColor="@color/background"
-                android:textSize="30dp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp"
-            android:layout_weight="2.5"
-            android:divider="@drawable/line"
-            android:orientation="horizontal"
-            android:padding="5dp"
-            android:showDividers="middle"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            tools:layout_editor_absoluteX="165dp"
-            tools:layout_editor_absoluteY="93dp">
-
-            <Button
-                android:id="@+id/button_B"
-                android:layout_width="145dp"
-                android:layout_height="match_parent"
-                android:layout_marginTop="1dp"
-                android:layout_weight="1"
-                android:layout_margin="5dp"
-                android:background="@drawable/unpress"
-                android:text="B"
-                android:textColor="@color/background"
-                android:textSize="30dp"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
-            <Button
-                android:id="@+id/button_A"
-                android:layout_width="145dp"
-                android:layout_height="match_parent"
-                android:layout_marginTop="1dp"
-                android:layout_weight="1"
-                android:layout_margin="5dp"
-                android:background="@drawable/unpress"
-                android:text="A"
-                android:textColor="@color/background"
-                android:textSize="30dp"
-                android:textStyle="bold" />
-        </LinearLayout>
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-
-            android:orientation="vertical"
-            >
-            <Button
-            android:id="@+id/button_R2"
-            android:layout_width="126dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:layout_weight="1"
-            android:background="@drawable/unpress"
-            android:text="1"
-            android:textColor="@color/background"
-            android:layout_gravity="center_horizontal"
-            android:textSize="30dp"
-            android:textStyle="bold" />
             <Button
                 android:id="@+id/button_L2"
-                android:layout_width="127dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="10dp"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="3dp"
                 android:layout_weight="1"
                 android:background="@drawable/unpress"
-                android:text="2"
-                android:layout_gravity="center_horizontal"
+                android:padding="0dp"
+                android:text="L2"
                 android:textColor="@color/background"
-                android:textSize="30dp"
-                android:textStyle="bold" /></LinearLayout>
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
+            <Button
+                android:id="@+id/button_PLUS"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1"
+                android:background="@drawable/unpress"
+                android:padding="0dp"
+                android:text="R1"
+                android:textColor="@color/background"
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
+            <Button
+                android:id="@+id/button_R2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/unpress"
+                android:padding="0dp"
+                android:text="R2"
+                android:textColor="@color/background"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
+        <!-- ======================= play area ======================= -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
 
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/game_area"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
 
+                <!-- d-pad, bottom left -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/dpad_area"
+                    android:layout_width="150dp"
+                    android:layout_height="150dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginBottom="10dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent">
+
+                    <Button
+                        android:id="@+id/button_dUp"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:background="@drawable/unpress"
+                        android:padding="0dp"
+                        android:text="↑"
+                        android:textColor="@color/background"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <Button
+                        android:id="@+id/button_Dleft"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:background="@drawable/unpress"
+                        android:padding="0dp"
+                        android:text="←"
+                        android:textColor="@color/background"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <Button
+                        android:id="@+id/button_Dright"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:background="@drawable/unpress"
+                        android:padding="0dp"
+                        android:text="→"
+                        android:textColor="@color/background"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <Button
+                        android:id="@+id/button_Ddown"
+                        android:layout_width="50dp"
+                        android:layout_height="50dp"
+                        android:background="@drawable/unpress"
+                        android:padding="0dp"
+                        android:text="↓"
+                        android:textColor="@color/background"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- A / B / X / Y, bottom right -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/face_area"
+                    android:layout_width="162dp"
+                    android:layout_height="162dp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_marginBottom="10dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <Button
+                        android:id="@+id/Tri"
+                        android:layout_width="54dp"
+                        android:layout_height="54dp"
+                        android:background="@drawable/unpress"
+                        android:padding="0dp"
+                        android:text="Y"
+                        android:textColor="@color/background"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <Button
+                        android:id="@+id/Square"
+                        android:layout_width="54dp"
+                        android:layout_height="54dp"
+                        android:background="@drawable/unpress"
+                        android:padding="0dp"
+                        android:text="X"
+                        android:textColor="@color/background"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <Button
+                        android:id="@+id/button_B"
+                        android:layout_width="54dp"
+                        android:layout_height="54dp"
+                        android:background="@drawable/unpress"
+                        android:padding="0dp"
+                        android:text="B"
+                        android:textColor="@color/background"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <Button
+                        android:id="@+id/button_A"
+                        android:layout_width="54dp"
+                        android:layout_height="54dp"
+                        android:background="@drawable/unpress"
+                        android:padding="0dp"
+                        android:text="A"
+                        android:textColor="@color/background"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- optional touch pad -->
+                <com.plawyue.AndroidDSU.VirtualTouchpadView
+                    android:id="@+id/touchpad"
+                    android:layout_width="300dp"
+                    android:layout_height="150dp"
+                    android:padding="10dp"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:visibility="visible" />
+
+                <!-- optional virtual sticks: two pads in the middle, the rest of the
+                     overlay lets touches fall through to the buttons -->
+                <LinearLayout
+                    android:id="@+id/joystick_layout"
+                    android:layout_width="0dp"
+                    android:layout_height="220dp"
+                    android:divider="@drawable/line"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:showDividers="middle"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:visibility="visible">
+
+                    <com.shy.rockerview.MyRockerView
+                        android:id="@+id/rocker_view"
+                        android:layout_width="140dp"
+                        android:layout_height="match_parent"
+                        app:areaBackground="@color/spical"
+                        app:rockerBackground="@color/buttonx"
+                        app:rockerCallBackMode="CALL_BACK_MODE_STATE_CHANGE"
+                        app:rockerScale="0.4"
+                        app:rockerSpeedLevel="128" />
+
+                    <com.shy.rockerview.MyRockerView
+                        android:id="@+id/rocker_view_2"
+                        android:layout_width="140dp"
+                        android:layout_height="match_parent"
+                        app:areaBackground="@color/buttonx"
+                        app:rockerBackground="@color/spical"
+                        app:rockerCallBackMode="CALL_BACK_MODE_STATE_CHANGE"
+                        app:rockerScale="0.4"
+                        app:rockerSpeedLevel="128" />
+
+                </LinearLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </FrameLayout>
+
+        <!-- ======================= system row ======================= -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="59dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="16dp"
-            android:layout_marginBottom="5dp"
-            android:divider="@drawable/line"
+            android:layout_height="44dp"
             android:orientation="horizontal"
-            android:padding="3dp"
-            android:showDividers="middle"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.488"
-            app:layout_constraintStart_toStartOf="parent">
+            android:paddingStart="6dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="6dp"
+            android:paddingBottom="4dp">
+
+            <Button
+                android:id="@+id/button_home"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1"
+                android:background="@drawable/unpress"
+                android:padding="0dp"
+                android:text="PS"
+                android:textColor="@color/background"
+                android:textSize="11sp"
+                android:textStyle="bold" />
 
             <Button
                 android:id="@+id/buttonL3"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="match_parent"
+                android:layout_marginEnd="3dp"
                 android:layout_weight="1"
                 android:background="@drawable/unpress"
-                android:padding="2dp"
+                android:padding="0dp"
                 android:text="L3"
                 android:textColor="@color/background"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <Button
                 android:id="@+id/buttonR3"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="match_parent"
+                android:layout_marginEnd="3dp"
                 android:layout_weight="1"
                 android:background="@drawable/unpress"
-                android:padding="2dp"
+                android:padding="0dp"
                 android:text="R3"
                 android:textColor="@color/background"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <Button
                 android:id="@+id/buttonOption"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="match_parent"
+                android:layout_marginEnd="3dp"
                 android:layout_weight="1"
                 android:background="@drawable/unpress"
-                android:padding="2dp"
+                android:padding="0dp"
                 android:text="Op"
                 android:textColor="@color/background"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <Button
                 android:id="@+id/buttonShare"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="match_parent"
+                android:layout_marginEnd="3dp"
                 android:layout_weight="1"
                 android:background="@drawable/unpress"
-                android:padding="2dp"
+                android:padding="0dp"
                 android:text="Sh"
                 android:textColor="@color/background"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <Button
-                android:id="@+id/Tri"
-                android:layout_width="wrap_content"
+                android:id="@+id/Button_touchlock"
+                android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:background="@drawable/unpress"
-                android:padding="2dp"
-                android:text="Tr"
+                android:background="@drawable/pressed"
+                android:padding="0dp"
+                android:text="@string/lockbutton"
                 android:textColor="@color/background"
+                android:textSize="11sp"
                 android:textStyle="bold" />
-
-            <Button
-                android:id="@+id/Square"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:background="@drawable/unpress"
-                android:padding="2dp"
-                android:text="Sq"
-                android:textColor="@color/background"
-                android:textStyle="bold" />
-
         </LinearLayout>
-
-
 
     </LinearLayout>
 
@@ -485,14 +478,13 @@
         android:padding="15dp"
         android:text="@string/UnLockTips"
         android:textColor="@color/background"
-        android:textSize="20dp"
+        android:textSize="18sp"
         android:textStyle="bold"
         android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        android:layout_marginTop="70dp"
         tools:visibility="invisible" />
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

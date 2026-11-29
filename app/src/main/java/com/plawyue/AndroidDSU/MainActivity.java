@@ -103,6 +103,7 @@ public class MainActivity extends AppCompatActivity implements View.OnTouchListe
 
     private  DsuComManage mDsuComManage ;       //DSU协议管理器
     private GamepadManager mGamepadManager ;    //外接手柄(蓝牙/OTG)管理器
+    private SensorOrientation mSensorOrientation ;  //体感坐标随屏幕方向旋转
     private volatile boolean UiRefreshRunning = true ;   //界面刷新线程运行标志
 
 
@@ -117,6 +118,8 @@ public class MainActivity extends AppCompatActivity implements View.OnTouchListe
         UIInit();
         ButtonInit();
         GlobalVarInit();
+        //体感坐标(竖屏为基准, 横屏时按屏幕方向旋转90度)
+        mSensorOrientation = new SensorOrientation(this);
         JoystickInit();
         WIFIDisplay();
         SensorInit();
@@ -166,7 +169,18 @@ public class MainActivity extends AppCompatActivity implements View.OnTouchListe
     @Override
     protected void onResume() {
         super.onResume();
+        if (mSensorOrientation != null) {
+            mSensorOrientation.start();
+        }
         ApplyPreferences();
+    }
+
+    @Override
+    protected void onPause() {
+        if (mSensorOrientation != null) {
+            mSensorOrientation.stop();
+        }
+        super.onPause();
     }
 
     /** 把设置界面里保存的选项应用到当前界面(方向/手柄/摇杆/触摸板/灵敏度) */
@@ -192,7 +206,14 @@ public class MainActivity extends AppCompatActivity implements View.OnTouchListe
             mGamepadManager.setSwapAB(userInfo.getBoolean(AppPrefs.KEY_SWAP_AB, false));
         }
 
-        //4.虚拟摇杆与触摸板
+        //4.体感坐标设置(横屏旋转 / 反向)
+        if (mSensorOrientation != null) {
+            mSensorOrientation.setFollowScreen(userInfo.getBoolean(AppPrefs.KEY_SENSOR_FOLLOW_SCREEN, true));
+            mSensorOrientation.setInvertLandscape(userInfo.getBoolean(AppPrefs.KEY_SENSOR_INVERT_LANDSCAPE, false));
+            mSensorOrientation.updateRotation();
+        }
+
+        //5.虚拟摇杆与触摸板
         View joystick = findViewById(R.id.joystick_layout);
         if (joystick != null) {
             joystick.setVisibility(userInfo.getBoolean(AppPrefs.KEY_SHOW_JOYSTICK, false) ? View.VISIBLE : View.GONE);
@@ -462,9 +483,11 @@ public class MainActivity extends AppCompatActivity implements View.OnTouchListe
             public void onSensorChanged(SensorEvent event) {
                 Boolean conver=true;
                 Boolean noconver=false;
-                float accX = -Accsensitvity*event.values[2] * METER_PER_SECOND_SQUARED_TO_G / 100;
-                float accY =  -Accsensitvity*event.values[0] * METER_PER_SECOND_SQUARED_TO_G / 100;
-                float accZ =Accsensitvity*event.values[1] * METER_PER_SECOND_SQUARED_TO_G / 100;
+                //先把原始数据从"手机自然坐标"转换到"当前屏幕坐标"
+                float[] v = (mSensorOrientation != null) ? mSensorOrientation.remap(event.values) : event.values;
+                float accX = -Accsensitvity*v[2] * METER_PER_SECOND_SQUARED_TO_G / 100;
+                float accY =  -Accsensitvity*v[0] * METER_PER_SECOND_SQUARED_TO_G / 100;
+                float accZ =Accsensitvity*v[1] * METER_PER_SECOND_SQUARED_TO_G / 100;
                 gs_DsuCtrlUIData.accelX= accY;
                 gs_DsuCtrlUIData.accelY=accX;
                 gs_DsuCtrlUIData.accelZ=accZ;
@@ -475,10 +498,11 @@ public class MainActivity extends AppCompatActivity implements View.OnTouchListe
         SensorEventListener gyrolinster=new SensorEventListener() {
             @Override
             public void onSensorChanged(SensorEvent sensorEvent) {
-
-                gs_DsuCtrlUIData.gyroR= (float) (radToDeg(sensorEvent.values[1]) * Gyrosensitvity);
-                gs_DsuCtrlUIData.gyroY= (float) (-radToDeg(sensorEvent.values[2]) *Gyrosensitvity);
-                gs_DsuCtrlUIData.gyroP= (float) (radToDeg(sensorEvent.values[0]) * Gyrosensitvity);
+                //先把原始数据从"手机自然坐标"转换到"当前屏幕坐标"
+                float[] v = (mSensorOrientation != null) ? mSensorOrientation.remap(sensorEvent.values) : sensorEvent.values;
+                gs_DsuCtrlUIData.gyroR= (float) (radToDeg(v[1]) * Gyrosensitvity);
+                gs_DsuCtrlUIData.gyroY= (float) (-radToDeg(v[2]) *Gyrosensitvity);
+                gs_DsuCtrlUIData.gyroP= (float) (radToDeg(v[0]) * Gyrosensitvity);
             }
             double radToDeg(double radians) {
                 return radians * 180 / PI;

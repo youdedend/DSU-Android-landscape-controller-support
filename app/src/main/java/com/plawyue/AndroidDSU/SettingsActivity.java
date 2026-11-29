@@ -2,6 +2,7 @@ package com.plawyue.AndroidDSU;
 
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.Surface;
 import android.view.View;
 import android.widget.CompoundButton;
 import android.widget.RadioGroup;
@@ -50,6 +51,7 @@ public class SettingsActivity extends AppCompatActivity {
         bindOrientation();
         bindControllerSwitch();
         bindGains();
+        bindSensorOrientation();
         bindOnScreenControls();
     }
 
@@ -57,6 +59,7 @@ public class SettingsActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         refreshControllerStatus();
+        refreshRotationStatus();
     }
 
     /* ------------------------------------------------------------------ */
@@ -136,6 +139,44 @@ public class SettingsActivity extends AppCompatActivity {
 
         gyro.setOnSeekBarChangeListener(new GainListener(AppPrefs.KEY_GYRO_GAIN, gyroValue));
         acc.setOnSeekBarChangeListener(new GainListener(AppPrefs.KEY_ACC_GAIN, accValue));
+    }
+
+    private void bindSensorOrientation() {
+        SwitchCompat follow = findViewById(R.id.switch_sensor_follow);
+        follow.setChecked(prefs.getBoolean(AppPrefs.KEY_SENSOR_FOLLOW_SCREEN, true));
+        follow.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                prefs.edit().putBoolean(AppPrefs.KEY_SENSOR_FOLLOW_SCREEN, isChecked).apply();
+            }
+        });
+
+        SwitchCompat invert = findViewById(R.id.switch_sensor_invert);
+        invert.setChecked(prefs.getBoolean(AppPrefs.KEY_SENSOR_INVERT_LANDSCAPE, false));
+        invert.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                prefs.edit().putBoolean(AppPrefs.KEY_SENSOR_INVERT_LANDSCAPE, isChecked).apply();
+            }
+        });
+    }
+
+    /** Shows the rotation the app currently sees, so the invert switch is easy to reason about. */
+    private void refreshRotationStatus() {
+        TextView status = findViewById(R.id.settings_rotation_status);
+        if (status == null) {
+            return;
+        }
+        int rotation = getWindowManager().getDefaultDisplay().getRotation();
+        int degrees = 0;
+        if (rotation == Surface.ROTATION_90) {
+            degrees = 90;
+        } else if (rotation == Surface.ROTATION_180) {
+            degrees = 180;
+        } else if (rotation == Surface.ROTATION_270) {
+            degrees = 270;
+        }
+        status.setText(getString(R.string.Settings_CurrentRotation) + " " + degrees + "\u00B0");
     }
 
     private void bindOnScreenControls() {

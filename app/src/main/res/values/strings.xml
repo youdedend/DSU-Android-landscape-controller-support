@@ -48,4 +48,10 @@
     <string name="Settings_ShowTouchpad">Show touch pad</string>
     <string name="Settings_ServerInfo">DSU server port: 26760</string>
     <string name="Menu_Options">Options</string>
+
+    <string name="Settings_SensorOrientation">Motion axes (gyroscope &amp; accelerometer)</string>
+    <string name="Settings_SensorFollow">Rotate with the screen (recommended)</string>
+    <string name="Settings_SensorFollowHint">Keep on so tilting feels the same in portrait and landscape. Turn off to use the old fixed portrait axes.</string>
+    <string name="Settings_SensorInvert">Invert landscape direction (left / right)</string>
+    <string name="Settings_CurrentRotation">Detected screen rotation:</string>
 </resources>

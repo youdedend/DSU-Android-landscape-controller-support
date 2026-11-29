@@ -1,58 +1,71 @@
-# DSU Landscape 3.3 — إصلاح الوضع العمودي
+# DSU Landscape 3.4 — الجيروسكوب يتبع اتجاه الشاشة
 
 نسخة أفقية من [AndroidDSU](https://github.com/PlayXboxtion963/AndroidDSU) تدعم يد تحكم حقيقية
 عبر **البلوتوث** أو **كيبل OTG/USB**، وترسل الإدخال إلى المحاكي ببروتوكول DSU على المنفذ 26760.
 
-## ما تم إصلاحه في 3.3
+## ما تم إصلاحه في 3.4
 
-- **الوضع العمودي (Portrait) كان مكسورًا**: عند التبديل من الإعدادات إلى "عمودي" كانت الشاشة
-  تُظهر الشريط العلوي فقط في منتصف الشاشة وبقية الأزرار مختفية (كما في اللقطة التي أرسلتها).
-  السبب أن تخطيط النسخة الأصلية يعتمد على صفوف بأوزان داخل `Toolbar` ارتفاعه `wrap_content`
-  وبداخله `RelativeLayout` بارتفاع `match_parent`، فكان الشريط يتمدد ليأخذ كامل الشاشة وتُضغط
-  بقية الأزرار إلى ارتفاع صفر.
-- **أُعيد بناء تخطيط الوضع العمودي بالكامل** بنفس المعرّفات وبنفس أسلوب التخطيط الأفقي:
-  - الشريط العلوي (IP + حالة اليد + ⋮ + ⚙) بارتفاع ثابت.
-  - صف أزرار الأكتاف أعلى الشاشة: L1 / L2 / R1 / R2.
-  - الأسهم أسفل اليسار، وأزرار A/B/X/Y أسفل اليمين.
-  - صف النظام أسفل الشاشة: PS / L3 / R3 / OP / SH / LOCK.
-  - العصا الافتراضية ولوحة اللمس (اختياري، من الإعدادات) في منتصف الشاشة.
-- لا تغيير على الوضع الأفقي: زر الخيارات ⋮ والإعدادات ⚙، تبديل الاتجاه، الحساسية،
-  والواجهة العربية كلها كما هي في 3.2.
+- **حركة الجيروسكوب والمسرّع كانت مثبتة على وضع الهاتف العمودي.** أندرويد لا يدوّر محاور
+  الحسّاسات مع الواجهة أبدًا: المحور X هو "يمين الهاتف" و Y هو "أعلى الهاتف" كما هو مطبوع
+  على الجهاز، لذلك كان الميل يبدو صحيحًا في الوضع العمودي ومُدوّرًا 90° في الوضع الأفقي.
+- **الآن يتم تدوير كل قراءة حسّاس حسب دوران الشاشة الفعلي** قبل تحويلها إلى بروتوكول DSU:
+
+  | دوران الشاشة | التحويل (x, y) |
+  | --- | --- |
+  | 0° (عمودي) | `x, y` بدون تغيير |
+  | 90° | `-y, x` |
+  | 180° | `-x, -y` |
+  | 270° | `y, -x` |
+
+  المحور z (الخارج من الشاشة) لا يتغيّر لأن الدوران داخل مستوى الشاشة. النتيجة: نفس
+  الإحساس بالحركة في الوضع العمودي والأفقي، و"أعلى الشاشة" هو المرجع دائمًا.
+- التبديل بين الاتجاهين الأفقيين (90° ↔ 270°) يُلتقط فورًا دون إعادة تشغيل التطبيق.
+- **إعدادان جديدان في ⚙ → محاور الحركة:**
+  - **التدوير مع اتجاه الشاشة** (مفعّل افتراضيًا) — إطفاؤه يعيد السلوك القديم (محاور عمودية ثابتة).
+  - **عكس اتجاه الوضع الأفقي** — إن ظهرت الحركة معكوسة على جهازك (بعض الأجهزة تبلّغ عن 90°
+    بدل 270°)، شغّله.
+  - سطر **دوران الشاشة الحالي** يعرض الزاوية التي يراها التطبيق لتسهيل الضبط.
 
 ## التثبيت
 
-1. نزّل `DSU-Landscape-v3.3.apk` من هذه الصفحة.
+1. نزّل `DSU-Landscape-v3.4.apk` من هذه الصفحة.
 2. ثبّته فوق النسخة السابقة مباشرة (نفس معرّف التطبيق، موقّع بمفتاح debug، أندرويد 5.0+).
-3. من ⚙ → **اتجاه الشاشة** اختر: أفقي (موصى به) / عمودي / تلقائي.
+3. من ⚙ → **محاور الحركة** تأكد أن "التدوير مع اتجاه الشاشة" مفعّل، ثم اختبر الميل في الوضع الأفقي.
 
 ## ملاحظات
 
-- البيانات الحركية من **الهاتف** (جيروسكوب/تسارع).
-- تغيير الاتجاه يعيد تشغيل خادم DSU؛ أعد الاتصال من المحاكي إن لزم.
-- إن ظهر شريط أسود رفيع أعلى الشاشة بعد التبديل، اسحب من الحافة أو أعد فتح التطبيق
-  ليُعاد تفعيل ملء الشاشة تلقائيًا.
+- البيانات الحركية من **الهاتف** (جيروسكوب/تسارع)، لا من اليد.
+- إن كانت الحركة معكوسة في اتجاه واحد فقط، استخدم مفتاح "عكس اتجاه الوضع الأفقي".
+- لا تغيير على الأزرار أو التخطيطات أو الوضع العمودي المُصلَح في 3.3.
 
 ---
 
-# English — 3.3
+# English — 3.4
 
-**Fixed portrait mode.** Switching to *Portrait* in Settings left the screen almost empty: the
-toolbar was stretched to the full height and every button collapsed. The upstream portrait layout
-stacked weighted `wrap_content` rows inside a `wrap_content` Toolbar whose child `RelativeLayout`
-used `match_parent`.
+**The gyroscope and accelerometer now follow the screen orientation.**
 
-The portrait layout has been **rebuilt** with the same view ids and the same explicit-height
-structure as the landscape layout:
+Android never rotates the sensor axes with the UI: device X is always "right" and device Y
+"up" *as printed on the phone*. The DSU mapping therefore felt perfect in portrait but looked
+rotated by 90° in landscape. Every sample is now remapped with the current display rotation
+before the DSU conversion:
 
-* fixed-height toolbar (IP, controller status, ⋮ Options, ⚙ Settings)
-* shoulder row on top: L1 / L2 / R1 / R2
-* d-pad bottom-left, A/B/X/Y bottom-right
-* system row along the bottom: PS / L3 / R3 / OP / SH / LOCK
-* optional virtual sticks / touch pad in the middle (from Settings)
+| Screen rotation | Remap (x, y) |
+| --- | --- |
+| 0° (portrait) | `x, y` |
+| 90° | `-y, x` |
+| 180° | `-x, -y` |
+| 270° | `y, -x` |
 
-Nothing else changed from 3.2: on-screen Options and Settings buttons, orientation switch, gains,
-Arabic UI.
+`z` (out of the screen) is unchanged by an in-plane rotation. Top of the screen is always the
+reference, so motion feels identical in portrait and landscape, and flipping between the two
+landscape directions is picked up without restarting the app.
 
-Install `DSU-Landscape-v3.3.apk` (Android 5.0+, debug-signed) and pick the orientation in
-⚙ → *Screen orientation*. Motion comes from the phone's sensors; MIT licensed, based on
-PlayXboxtion963/AndroidDSU.
+New options in ⚙ → *Motion axes*:
+
+* **Rotate with the screen** (on by default) — turn it off to restore the old fixed portrait axes.
+* **Invert landscape direction** — for devices that report 90° where others report 270°.
+* A **current screen rotation** line shows the angle the app is using, to make the switch easy to
+  reason about.
+
+Install `DSU-Landscape-v3.4.apk` (Android 5.0+, debug-signed). No layout or button changes from
+3.3. MIT licensed, based on PlayXboxtion963/AndroidDSU.

@@ -187,6 +187,50 @@
                 android:paddingStart="4dp"
                 android:paddingEnd="4dp" />
 
+            <!-- ===================== motion axes ===================== -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/Settings_SensorOrientation"
+                android:textColor="@color/spical"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/settings_rotation_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/Settings_CurrentRotation"
+                android:textColor="@color/spical"
+                android:textSize="14sp" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switch_sensor_follow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/Settings_SensorFollow"
+                android:textColor="@color/spical"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/Settings_SensorFollowHint"
+                android:textColor="#2B5566"
+                android:textSize="12sp" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switch_sensor_invert"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/Settings_SensorInvert"
+                android:textColor="@color/spical"
+                android:textSize="15sp" />
+
             <!-- ===================== on-screen controls ===================== -->
             <TextView
                 android:layout_width="wrap_content"

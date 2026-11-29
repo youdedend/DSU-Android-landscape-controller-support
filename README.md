@@ -29,6 +29,7 @@ No root, no special Bluetooth permission, no vendor SDK.
 | **On-screen Options (⋮) button** — same menu as the old toolbar overflow, always visible and tappable | ✅ |
 | **Orientation switch at runtime**: landscape (default) / portrait / automatic | ✅ |
 | **Rebuilt portrait layout** (upstream one collapsed on some devices — toolbar took the whole screen) | ✅ |
+| **Motion axes follow the screen rotation** — tilting feels identical in portrait and landscape | ✅ |
 | Arabic UI (`values-ar`) in addition to English and Chinese | ✅ |
 | Landscape layout (shoulders top, d-pad bottom-left, A/B/X/Y bottom-right, system row on top) | ✅ |
 | Physical gamepad over **Bluetooth HID** | ✅ |
@@ -156,6 +157,30 @@ actions are now real, full-size buttons in the layout. Everything is saved insta
 | **Controller status** | Shows the connected pad name, or that none is attached. |
 | **Gyroscope gain / Accelerometer gain** | 0.0–10.0 sliders, same values as the sensitivity dialog. |
 | **Show virtual joystick / Show touch pad** | Same toggles as the overflow menu, now remembered between launches. |
+| **Rotate with the screen** (Motion axes) | Default on: the gyroscope/accelerometer frame is rotated by the display rotation, so "up" is always the top of the screen. |
+| **Invert landscape direction** | Swaps the two landscape directions (90° ↔ 270°) if the motion feels rotated the wrong way on your device. |
+
+### Motion axes (gyroscope / accelerometer)
+
+Android never rotates the sensor axes with the UI: device X is always "right" and device Y always
+"up" *as printed on the phone*. The app therefore rotates every sensor sample by the current
+display rotation before applying the DSU mapping:
+
+| Screen rotation | Remap (x, y) | Meaning |
+| --- | --- | --- |
+| 0° (portrait) | `x, y` | unchanged |
+| 90° | `-y, x` | phone turned 90° counter-clockwise, top edge to the left |
+| 180° | `-x, -y` | upside down |
+| 270° | `y, -x` | phone turned 90° clockwise, top edge to the right |
+
+`z` (out of the screen) is untouched by an in-plane rotation. This is why motion now behaves
+identically whether you hold the phone in portrait or landscape.
+
+* `ROTATION_90` / `ROTATION_270` are both handled and re-checked on every display change, so
+  turning the phone around in landscape (which does not re-create the activity) is picked up too.
+* Settings → **Motion axes** shows the rotation the app currently detects and lets you turn the
+  remap off (old fixed portrait behaviour) or invert the landscape side if your device reports the
+  opposite direction.
 
 Orientation notes:
 

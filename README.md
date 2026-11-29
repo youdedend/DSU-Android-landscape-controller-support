@@ -28,6 +28,7 @@ No root, no special Bluetooth permission, no vendor SDK.
 | **Settings screen** (gear button in the toolbar): orientation, controller, motion gains, on-screen controls | ✅ |
 | **On-screen Options (⋮) button** — same menu as the old toolbar overflow, always visible and tappable | ✅ |
 | **Orientation switch at runtime**: landscape (default) / portrait / automatic | ✅ |
+| **Rebuilt portrait layout** (upstream one collapsed on some devices — toolbar took the whole screen) | ✅ |
 | Arabic UI (`values-ar`) in addition to English and Chinese | ✅ |
 | Landscape layout (shoulders top, d-pad bottom-left, A/B/X/Y bottom-right, system row on top) | ✅ |
 | Physical gamepad over **Bluetooth HID** | ✅ |
@@ -43,8 +44,10 @@ No root, no special Bluetooth permission, no vendor SDK.
 | Install side-by-side with the original AndroidDSU (different `applicationId`) | ✅ |
 | Everything upstream had: all DSU buttons, gyro/accel, rumble, touchpad, edit button text, gain sliders, EN/ZH UI | ✅ (unchanged) |
 
-The portrait layout from upstream is still in `res/layout/` and is untouched — it is only used if
-you change the orientation setting back (see [Switching back to portrait / free rotation](#switching-back-to-portrait--free-rotation)).
+The portrait layout in `res/layout/` was rebuilt with the same ids and the same explicit-height
+structure as the landscape one: the upstream version stacked `wrap_content` rows with weights inside
+a `wrap_content` toolbar whose child `RelativeLayout` was `match_parent`, which on several devices
+made the toolbar expand to the full screen and squeezed every button to zero height.
 
 ---
 
@@ -157,7 +160,8 @@ actions are now real, full-size buttons in the layout. Everything is saved insta
 Orientation notes:
 
 * **Landscape (default)** locks to `sensorLandscape` (both left- and right-handed landscape).
-* **Portrait** uses the untouched upstream portrait layout.
+* **Portrait** uses the rebuilt portrait layout (shoulders on top, d-pad bottom-left,
+  A/B/X/Y bottom-right, system row along the bottom).
 * **Automatic** follows the device; rotating re-creates the activity, and the UDP server, the
   gamepad listener and the UI refresh thread are stopped in `onDestroy`, so the new instance
   rebinds port 26760 cleanly. The emulator may need to reconnect after a rotation.

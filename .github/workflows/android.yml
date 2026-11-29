@@ -29,7 +29,20 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug
+        run: |
+          set -o pipefail
+          ./gradlew assembleDebug 2>&1 | tee build.log
+
+      # on failure, surface the compiler/resource errors in the check run summary
+      - name: Summarise build errors
+        if: failure()
+        run: |
+          {
+            echo '### build.log (errors)'
+            echo '```'
+            grep -nE "error:|e: |FAILED|Caused by:|What went wrong|Execution failed" -A4 build.log | head -n 120 || tail -80 build.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Collect APK
         run: |

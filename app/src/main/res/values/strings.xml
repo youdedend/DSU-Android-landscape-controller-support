@@ -27,4 +27,24 @@
     <string name="gamepad_swap_on">A/B and X/Y swapped</string>
     <string name="gamepad_swap_off">A/B and X/Y back to Xbox layout</string>
     <string name="Menu_LandscapeHint">Physical pad: Bluetooth and USB/OTG both work</string>
+
+    <!-- settings screen -->
+    <string name="Menu_Settings">Settings</string>
+    <string name="Settings_Title">Settings</string>
+    <string name="Settings_Orientation">Screen orientation</string>
+    <string name="Settings_Orientation_Landscape">Landscape (recommended)</string>
+    <string name="Settings_Orientation_Portrait">Portrait</string>
+    <string name="Settings_Orientation_Auto">Automatic (follow device rotation)</string>
+    <string name="Settings_Orientation_Hint">Changing the orientation restarts the DSU server; reconnect the emulator if needed.</string>
+    <string name="Settings_Controller">Physical controller</string>
+    <string name="Settings_ControllerFound">Connected:</string>
+    <string name="Settings_ControllerNone">No controller connected (Bluetooth or USB/OTG).</string>
+    <string name="Settings_SwapAB">Swap A/B and X/Y (Nintendo layout)</string>
+    <string name="Settings_Motion">Motion</string>
+    <string name="Settings_GyroGain">Gyroscope gain</string>
+    <string name="Settings_AccGain">Accelerometer gain</string>
+    <string name="Settings_OnScreen">On-screen controls</string>
+    <string name="Settings_ShowJoystick">Show virtual joystick</string>
+    <string name="Settings_ShowTouchpad">Show touch pad</string>
+    <string name="Settings_ServerInfo">DSU server port: 26760</string>
 </resources>

@@ -45,6 +45,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name="com.plawyue.AndroidDSU.SettingsActivity"
+            android:exported="false"
+            android:label="@string/Settings_Title"
+            android:parentActivityName="com.plawyue.AndroidDSU.MainActivity" />
     </application>
 
 </manifest>

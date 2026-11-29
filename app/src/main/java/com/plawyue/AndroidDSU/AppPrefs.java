@@ -31,6 +31,10 @@ public final class AppPrefs {
     /* Physical controller */
     public static final String KEY_SWAP_AB = "gamepad_swap";
 
+    /* Motion sensors: rotate the axes with the screen, and optionally invert the landscape side */
+    public static final String KEY_SENSOR_FOLLOW_SCREEN = "sensor_follow_screen";
+    public static final String KEY_SENSOR_INVERT_LANDSCAPE = "sensor_invert_landscape";
+
     /* Optional on-screen controls */
     public static final String KEY_SHOW_JOYSTICK = "show_joystick";
     public static final String KEY_SHOW_TOUCHPAD = "show_touchpad";

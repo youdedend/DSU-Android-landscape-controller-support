@@ -48,4 +48,10 @@
     <string name="Settings_ShowTouchpad">显示触摸板</string>
     <string name="Settings_ServerInfo">DSU 服务端口：26760</string>
     <string name="Menu_Options">选项</string>
+
+    <string name="Settings_SensorOrientation">体感坐标轴（陀螺仪与加速度计）</string>
+    <string name="Settings_SensorFollow">随屏幕方向旋转（推荐）</string>
+    <string name="Settings_SensorFollowHint">开启后竖屏与横屏的体感方向一致；关闭则沿用原版固定竖屏坐标。</string>
+    <string name="Settings_SensorInvert">反转横屏方向（左 / 右）</string>
+    <string name="Settings_CurrentRotation">当前屏幕旋转：</string>
 </resources>

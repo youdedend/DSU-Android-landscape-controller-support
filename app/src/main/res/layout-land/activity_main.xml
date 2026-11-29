@@ -1,0 +1,458 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Landscape controller layout.
+
+    The button ids are identical to the portrait layout (res/layout/activity_main.xml) so that
+    MainActivity, GamepadManager and the button-text editor keep working unchanged.
+    Shoulders at the top corners, d-pad bottom left, face buttons bottom right, system row on top.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    tools:context=".MainActivity">
+
+    <LinearLayout
+        android:id="@+id/linearLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <TextView
+                    android:id="@+id/Serveripaddress"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/spical"
+                    android:textSize="16sp" />
+
+                <ImageView
+                    android:id="@+id/ConnectState_image"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="8dp"
+                    android:layout_toEndOf="@id/Serveripaddress"
+                    android:background="@drawable/baseline_cloud_off_24" />
+
+                <TextView
+                    android:id="@+id/controller_status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_toEndOf="@id/ConnectState_image"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/controller_none"
+                    android:textColor="@color/spical"
+                    android:textSize="13sp" />
+
+            </RelativeLayout>
+
+        </androidx.appcompat.widget.Toolbar>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/game_area"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <!-- ======================= shoulder / bumper buttons ======================= -->
+
+            <Button
+                android:id="@+id/button_DEDUCE"
+                android:layout_width="76dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/unpress"
+                android:padding="0dp"
+                android:text="L1"
+                android:textColor="@color/background"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <Button
+                android:id="@+id/button_L2"
+                android:layout_width="76dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/unpress"
+                android:padding="0dp"
+                android:text="L2"
+                android:textColor="@color/background"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/button_DEDUCE" />
+
+            <Button
+                android:id="@+id/button_PLUS"
+                android:layout_width="76dp"
+                android:layout_height="36dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/unpress"
+                android:padding="0dp"
+                android:text="R1"
+                android:textColor="@color/background"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <Button
+                android:id="@+id/button_R2"
+                android:layout_width="76dp"
+                android:layout_height="36dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/unpress"
+                android:padding="0dp"
+                android:text="R2"
+                android:textColor="@color/background"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/button_PLUS" />
+
+            <!-- ======================= system / menu row ======================= -->
+
+            <LinearLayout
+                android:id="@+id/control_row"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginEnd="8dp"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toStartOf="@id/button_PLUS"
+                app:layout_constraintStart_toEndOf="@id/button_DEDUCE"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <Button
+                    android:id="@+id/button_home"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_margin="2dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/unpress"
+                    android:padding="0dp"
+                    android:text="PS"
+                    android:textColor="@color/background"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/buttonL3"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_margin="2dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/unpress"
+                    android:padding="0dp"
+                    android:text="L3"
+                    android:textColor="@color/background"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/buttonR3"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_margin="2dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/unpress"
+                    android:padding="0dp"
+                    android:text="R3"
+                    android:textColor="@color/background"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/buttonOption"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_margin="2dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/unpress"
+                    android:padding="0dp"
+                    android:text="Op"
+                    android:textColor="@color/background"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/buttonShare"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_margin="2dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/unpress"
+                    android:padding="0dp"
+                    android:text="Sh"
+                    android:textColor="@color/background"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/Button_touchlock"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_margin="2dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/pressed"
+                    android:padding="0dp"
+                    android:text="@string/lockbutton"
+                    android:textColor="@color/background"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <!-- ======================= d-pad (bottom left) ======================= -->
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/dpad_area"
+                android:layout_width="156dp"
+                android:layout_height="156dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginBottom="8dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent">
+
+                <Button
+                    android:id="@+id/button_dUp"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:background="@drawable/unpress"
+                    android:padding="0dp"
+                    android:text="↑"
+                    android:textColor="@color/background"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <Button
+                    android:id="@+id/button_Dleft"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:background="@drawable/unpress"
+                    android:padding="0dp"
+                    android:text="←"
+                    android:textColor="@color/background"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <Button
+                    android:id="@+id/button_Dright"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:background="@drawable/unpress"
+                    android:padding="0dp"
+                    android:text="→"
+                    android:textColor="@color/background"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <Button
+                    android:id="@+id/button_Ddown"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:background="@drawable/unpress"
+                    android:padding="0dp"
+                    android:text="↓"
+                    android:textColor="@color/background"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- ======================= face buttons (bottom right) ======================= -->
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/face_area"
+                android:layout_width="168dp"
+                android:layout_height="168dp"
+                android:layout_marginEnd="8dp"
+                android:layout_marginBottom="8dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <Button
+                    android:id="@+id/Tri"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/unpress"
+                    android:padding="0dp"
+                    android:text="Y"
+                    android:textColor="@color/background"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <Button
+                    android:id="@+id/Square"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/unpress"
+                    android:padding="0dp"
+                    android:text="X"
+                    android:textColor="@color/background"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <Button
+                    android:id="@+id/button_B"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/unpress"
+                    android:padding="0dp"
+                    android:text="B"
+                    android:textColor="@color/background"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <Button
+                    android:id="@+id/button_A"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/unpress"
+                    android:padding="0dp"
+                    android:text="A"
+                    android:textColor="@color/background"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- ======================= optional touch pad ======================= -->
+
+            <com.plawyue.AndroidDSU.VirtualTouchpadView
+                android:id="@+id/touchpad"
+                android:layout_width="300dp"
+                android:layout_height="140dp"
+                android:padding="10dp"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:visibility="visible" />
+
+            <!-- ======================= optional on-screen sticks ======================= -->
+
+            <!--
+                On-screen sticks are only as wide as the two pads (centered), the rest of this
+                overlay is empty and lets touches fall through to the buttons underneath.
+            -->
+            <LinearLayout
+                android:id="@+id/joystick_layout"
+                android:layout_width="0dp"
+                android:layout_height="200dp"
+                android:layout_marginBottom="4dp"
+                android:divider="@drawable/line"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:padding="5dp"
+                android:showDividers="middle"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                tools:visibility="visible">
+
+                <com.shy.rockerview.MyRockerView
+                    android:id="@+id/rocker_view"
+                    android:layout_width="150dp"
+                    android:layout_height="match_parent"
+                    app:areaBackground="@color/spical"
+                    app:rockerBackground="@color/buttonx"
+                    app:rockerCallBackMode="CALL_BACK_MODE_STATE_CHANGE"
+                    app:rockerScale="0.4"
+                    app:rockerSpeedLevel="128" />
+
+                <com.shy.rockerview.MyRockerView
+                    android:id="@+id/rocker_view_2"
+                    android:layout_width="150dp"
+                    android:layout_height="match_parent"
+                    app:areaBackground="@color/buttonx"
+                    app:rockerBackground="@color/spical"
+                    app:rockerCallBackMode="CALL_BACK_MODE_STATE_CHANGE"
+                    app:rockerScale="0.4"
+                    app:rockerSpeedLevel="128" />
+
+            </LinearLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/imageView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:visibility="invisible" />
+
+    <TextView
+        android:id="@+id/LOCK"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/pressed"
+        android:padding="15dp"
+        android:text="@string/UnLockTips"
+        android:textColor="@color/background"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="invisible" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
